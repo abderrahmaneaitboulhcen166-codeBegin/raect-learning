@@ -1,0 +1,76 @@
+1. Functional components
+A functional component is a JavaScript function that returns React elements (usually written using JSX).
+
+
+2. 3. What are props?
+Props (short for properties) are data passed from a parent component to a child component.
+
+4. Destructuring props
+Imagine we have ten props. Writing props.name, props.price, props.description, etc., can become repetitive.
+
+instead :
+function ProductCard({ name, price }) {
+    return (
+        <div>
+            <h2>{name}</h2>
+            <p>{price} DH</p>
+        </div>
+    );
+}
+
+-----------default props value------------------
+function ProductCard({ name, price = 130 }) {
+    return (
+        <div>
+            <h2>{name}</h2>
+            <p>{price} DH</p>
+        </div>
+    );
+}
+
+
+<ProductCard name="Hevir" price={150} />
+<ProductCard name="Rose" />
+
+
+---------------children props----------------------- 
+This is an important React concept.
+Normally, we pass data through named props
+
+But what if we want to pass JSX content inside a component?
+We use the special children prop
+
+function Card({ children }) {
+    return (
+        <div className="card">
+            {children}
+        </div>
+    );
+}
+
+<Card>
+    <h2>Hevir Perfume</h2>
+    <p>Price: 130 DH</p>
+    <button>Buy Now</button>
+</Card>
+
+
+Everything between the opening and closing Card tags becomes the children
+
+------------component organization-------------------
+src/
+│
+├── components/
+│   ├── Navbar.jsx
+│   ├── Footer.jsx
+│   ├── ProductCard.jsx
+│   └── Button.jsx
+│
+├── pages/
+│   ├── Home.jsx
+│   └── Shop.jsx
+│
+├── App.jsx
+└── main.jsx
+
+
