@@ -1,0 +1,80 @@
+React is a JavaScript library used to build user interfaces (UI).
+
+A user interface is everything the user sees and interacts with on a website .
+
+Why is this useful?
+- Reusability
+- Maintainability
+- Organization
+
+
+-----------------libary vs framework--------------------
+Library:
+A library provides tools that you call when you need them.
+You are responsible for organizing how your application works.
+
+framework :
+A framework provides a more complete structure and often controls more of the application's execution flow.
+Example: Angular.
+
+---------------SPA-----------------------
+single page application
+
+A Single Page Application initially loads one HTML document, then JavaScript updates the displayed content as the user navigates and interacts.
+
+
+Advantages:
+- Smooth navigation.
+- Less full-page reloading.
+- Better interactive experiences.
+
+
+Disadvantages:
+- Initial JavaScript loading can be heavier.
+- SEO and routing need proper handling.
+- More responsibility for managing application state.
+
+
+
+
+----------react project structure ------------------
+my-react-app/
+│
+├── node_modules/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── index.html
+├── package.json
+└── vite.config.js
+
+
+
+------------vite and npm ---------------
+Vite is a frontend build tool and development server.
+npm means Node Package Manager.
+
+
+--------------importand commands-------------------------
+npm create vite@latest my-app -- --template react
+
+cd my-app
+
+npm install
+
+npm run dev
+
+------------------ JSX rules ---------------------
+Rule 1: Return one parent element.
+Rule 2: Use className, not class
+Rule 3: Close all tags.
+Rule 4: JavaScript expressions use curly braces {}.
+
+--------------- components rules -------------------
+Use PascalCase (first letter of every word uppercase)
+

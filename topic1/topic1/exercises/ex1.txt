@@ -1,0 +1,19 @@
+Exercise 1 — Theoretical understanding
+
+1 -React is a JavaScript library used to build interactive user interfaces using reusable components
+
+2 - a libary like react is not an envirement its just a libary that make us bale to build UI and we have the control of the envirement 
+and a framework is an exist envirement that make us follow his rules to build UI
+
+3 - SPA is single Page application its a concept that allow us to navigate berween multiple pages felling that we are in one single page (its working by knowing what are the changes made in the page and change it wuthout rendring the whole page)
+
+4- main.jsx is the file where getting the content of App.jsx and show it in index.html while App.jsx is the core wher're calling all componenets
+
+5- Vite is a modern build tool that allows us to run and bundle React code very fast, while npm (Node Package Manager) is a tool used to install and manage external JavaScript packages and libraries
+
+6- we start react component by Capital letter to make it diffrent with the html ellements
+
+7- a comoent composition calling a component inside another component
+
+8- We use React Fragments to group multiple elements together without adding an extra HTML element (DOM node) to the page
+
