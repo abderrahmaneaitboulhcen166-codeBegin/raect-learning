@@ -1,0 +1,15 @@
+1 - a prop is aconcept allow us to share that betwen componentt
+
+2 - In React, props are read-only inputs passed down from a parent component, while state is mutable memory owned and updated by a component itself
+
+3 - we use reusable component  to make the code more easiest to structure and to do not repaeat the code every time
+
+4-props destructing is given props name via {}
+
+5- it will be undifined or use the default value
+
+6- normaly we pass data betwen componenet and if we want to share a html elemnt we use children
+
+7- via callback
+8- data flow is when the parent have his own data and the child recive it throught props
+ 
