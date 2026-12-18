@@ -1,0 +1,24 @@
+ex 1 :
+1 -  State is the actual data or memory a component holds over time • useState is the hook you use to create and update that state.
+
+2 -useState return the current state value and the function to update it [state, setState]
+
+3-normal variable is store only data we can not work with it in UI (display also the first time ) raect does not track the variable changes while useState store data and can work with it in UI
+
+4- the value of the last state change
+5-onClick work with button when it clicked and run the function or instructiosn inside it
+while onChange allow us to track changes in an input however when we chnage the value of the input like name we can track it
+
+6-preventDefault stop the loading or subbmiting a wey of the event of the browser
+
+7- 7- We use prevState => prevState + 1 instead of count + 1 to always get the latest state value. Because React batches multiple state updates together, using a callback function ensures every update builds on the most recent value rather than a stale snapshot.
+
+
+8 An immutable state update means never changing your existing state data directly. Instead, you create a brand-new copy of the object or array, apply your changes to that copy, and replace the old state with the new one.
+
+9 update objects or arrays
+
+
+10- here onClick={handleClick} the handleClick run once the user click the button
+while onClick={handleClick()} runnn once we the page run or rerender
+
