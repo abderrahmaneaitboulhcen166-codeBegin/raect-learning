@@ -1,0 +1,14 @@
+ex 1 - answer in my own words
+1 - conditional rendring is rendring the page based on a condition like when the product is aviable see in stock if not see out of stock (in UI)
+
+2- && and used for example when we want to see somenthing but when just something is true like see a product only if isNew true so we : {
+    inStock && (
+        <h1>New</h1>
+    )
+}
+
+3- .map transform every  element into a new array
+4- react need unique key when rendering lists to knwo the diff betwen the elements of the list
+
+5- filter retun all matched results while find stop when the first results
+

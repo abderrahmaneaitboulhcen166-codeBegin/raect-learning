@@ -1,0 +1,14 @@
+// this is topics 4 we will learn :
+lobal Topic 4 — Rendering and Lists
+- Conditional rendering.
+- if / else.
+- Ternary operator.
+- Logical AND (&&).
+- Rendering arrays.
+- map().
+- filter().
+- find().
+- Unique keys.
+- Dynamic UI.
+
+

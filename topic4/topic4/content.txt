@@ -1,0 +1,103 @@
+1 - condional rederinng
+means displaying different UI depending on a condition.
+like if a product in stock show "In stock" if not show "out of stock"
+
+
+-----ernary operator------
+condition ? valueIfTrue : valueIfFalse
+for example :
+
+function ProductStatus({ inStock }){
+    return(
+        <p>
+        {inStock ? "in stock" : "out of stock"}
+        </p>
+    )
+}
+
+--------logical and &&-----------------
+ function ProductCard({ isNew }){
+    return(
+        <>
+            <h2>Hevir</h2>
+            {isNew && <span>New</span>} // it shows New  only if isNew true
+        </>
+    )
+ }
+
+
+
+ -----------rendring arry with map--------------
+ function App(){
+    const products = ["hevir", "oud", "Rose"]
+    return(
+        {
+            products.map(
+                (product) => (
+                     <h2 key={product}>{product}</h2>
+                )
+            )
+        }
+    )
+ }
+
+
+-----------------3-Very Importatnt for EFM-------------
+When rendering lists, React expects each element to have a unique key.
+
+{products.map((product) => (
+    <h2 key={product}>{product}</h2>
+))}
+
+
+React uses keys to identify elements between renders. This helps React understand which items were added, removed, or changed
+
+
+-----------map filter find--------------
+map() — transform products
+filter() — display only Winter products
+find() — find one perfume by ID
+
+Remember: filter() returns an array, while find() returns the first matching element.
+
+----------------complete example--------------------
+const products = [
+    { id: 1, name: "Hevir", price: 130, inStock: true },
+    { id: 2, name: "Oud", price: 180, inStock: false },
+    { id: 3, name: "Rose", price: 150, inStock: true }
+];
+
+
+function App(){
+    return(
+        <div>
+            <h1>Elvo Parfum</h1>
+
+            {
+                products.length > 0 && (
+                    products.map(
+                        (product => (
+                            <div key={product.id}>
+                                <h2>{product.name}</h2>
+                                <p>{product.price} MAD</p>
+
+                                {
+                                    product.inStock 
+                                    ? <p>In stock</p>
+                                    : <p>Out of stock</p>
+                                }
+                            </div>
+                        ))
+                    ) : (
+                        <p>No product aviable</p>
+                    )
+                )
+            }
+        </div>
+    )
+}
+export default App;
+
+
+
+-----
