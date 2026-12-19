@@ -34,7 +34,16 @@ function CustomerForm() {
             onChange={(e) => setAddress(e.target.value)} 
             />
         </label>
+
+        <div>
+            <h2>Customer Information</h2>
+
+            <p>Name: {name || "No name entered"}</p>
+            <p>Phone: {phone}</p>
+            <p>Address: {address}</p>
+        </div>
         </form>
+        
 );
 }
 
