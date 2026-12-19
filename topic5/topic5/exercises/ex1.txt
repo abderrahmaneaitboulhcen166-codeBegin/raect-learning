@@ -1,0 +1,9 @@
+--exercise 1:
+contolled component in react is an input that is controlled by react state 
+
+
+--value is the current state value and onchange is the new value given by the user
+ 
+return the value of  the input
+to controle the data given by the user and update it 
+
