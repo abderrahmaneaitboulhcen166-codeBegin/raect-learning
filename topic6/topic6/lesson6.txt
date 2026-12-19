@@ -1,0 +1,231 @@
+React Hooks and Lifecycle
+
+Part	Subject	Priority
+1	What are Hooks?	Essential
+2	Rules of Hooks	Essential
+3	useEffect()	Essential
+4	Effect dependencies	Essential
+5	Cleanup functions	Essential
+6	Component lifecycle	Essential
+7	Common useEffect mistakes	Essential
+8	useRef()
+
+1 - what are react hooks :
+in react Component are js functions
+function Product(){
+    return (
+        <>
+            <h1>hello from product card</h1>
+        </>
+    )
+}
+
+but normal js functions do not automaticaly have Raect features like :
+Remembers infos between renders
+reatching to changes
+managing side effects
+accessing dom element
+
+
+Hooks are special react functions that allow functional componenetto use React features
+like 
+useState()
+useEffect()
+useref()
+useContext()
+useReducer()
+
+
+why we need Hooks:
+load products from an API
+display them
+update the page when data arrives
+set up an event listner when nedded
+clean up that listner when the component is removed
+
+---------------------------------------------------------
+Part 2 : rules of hooks
+rule one : only call a hook at the top level
+function Product(){
+    const[price, setPrice] = useState(130)
+    return(
+        <h1>{price}</h1>
+    )
+}
+
+Rule Two: Only call Hooks inside React functions
+
+
+---------------------------------------------------------
+Part 3 : understanding useEffect its very important
+useEffect is one of the must important hooks in React
+
+what is useEffect()
+useEffect() allow a copoenent to synchronize with external systems
+
+like :
+
+-fetching data from an API
+-setting app timers
+-adding event listners
+-connecting to external services
+-Updating browser reload integrations
+
+
+synthax of useEffect :
+
+import { useEffect } from 'react';
+
+useEffect(
+    ()=>{
+            //effect code
+    } , 
+)
+
+it accepts two arguments
+
+a function containing the Effect
+dependency array
+
+2 -- examples
+
+1 - useEffect after every render :
+import { useState, useEffect} from 'react'
+function App(){
+    const [count, setCount] = useState(0)
+    useEffect(
+        ()=>{
+            console.log('component rendered');
+        }, []
+    )
+
+    return(
+        <>
+            <h1>{count}</h1>
+
+            <button
+                onClick={()=>setCount(count + 1)}
+            >
+                Increase
+            </button>
+        </>
+    )
+}
+
+export default App;
+
+
+3. useEffect with an empty dependency array
+
+import { useState, useEffect} from 'react'
+function App(){
+    const [count, setCount] = useState(0)
+    useEffect(
+        ()=>{
+            console.log('component rendered');
+        }, []
+    )
+
+    return(
+        <>
+            <h1>{count}</h1>
+
+            <button
+                onClick={()=>setCount(count + 1)}
+            >
+                Increase
+            </button>
+        </>
+    )
+}
+
+export default App;
+
+---------------------------------------
+4 useEffect with dependicies :
+
+import { useState, useEffect } from 'react';
+function Product(){
+    const [price, setPrice] = useState(130);
+    useEffect(
+        ()=>{
+            console.log("price changed", price)
+        }, [price]
+    )
+    return(
+        <>
+            <h1>{price} DH</h1>
+            <button
+            onClick={
+                ()=>setPrice(price + 10)
+            }
+            >
+                Increase Price
+            </button>
+        </>
+
+    )
+}
+
+
+three dependency patterns
+
+1 - no dependency array ---> every render we call the effect
+2 - empty dependency array ---> initial mounth 
+3 - dependency array with values ---> mounth + dependency changes
+
+--------------------------------------------------------
+Part 4 : cleanup functions
+
+sometimes an effect creates something that must be stopped or removed :
+
+for example :
+- A timer 
+- An event listner
+- A subscreption
+- A connection
+
+function Timer(){
+    useEffect(
+        ()=>{
+            const interval = setInterval(
+                ()=>{
+                    console.log("timer running");
+                }, 1000
+            )
+
+            return () => {
+                clearInterval(interval)
+            }
+        }, []
+    )
+
+    return(
+        <h1>Timer component</h1>
+    )
+}
+
+
+
+---------------------------------------
+Part five : component lifecycle
+
+
+mounting 
+the component is created and added to the screen 
+updating
+the component renderq again because its state or props changed
+unmounting 
+the component is removed from the screen
+
+
+
+-----------------------------------------
+part 6 : common useEffect mistakes
+
+mistake one : infinite loop
+Mistake 2: Missing dependencies
+Mistake 3: Using useEffect for everything
+
+
+
