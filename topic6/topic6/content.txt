@@ -1,0 +1,10 @@
+
+Global Topic 6 — React Hooks and Lifecycle
+- What are Hooks?
+- Rules of Hooks.
+- useEffect().
+- Effect dependencies.
+- Cleanup functions.
+- Component lifecycle concepts.
+- Common useEffect mistakes.
+- useRef() fundamentals.
