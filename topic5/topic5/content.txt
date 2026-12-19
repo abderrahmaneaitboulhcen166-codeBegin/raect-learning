@@ -1,12 +1,63 @@
-Forms and User Input : 
-Global Topic 5 — Forms and User Input
-- HTML forms in React.
-- Controlled components.
-- Controlled inputs.
-- Form submission.
-- Form validation.
-- Multiple input fields.
-- Handling form data.
-- Resetting forms.
-- Error messages.
+goal :  to learn how to collect information from users, manage it with React, validate it, and display useful feedback.
+
+
+-------forms in React-----------
+A form is a UI element that allows users to enter and submit information.
+
+- <form> — contains the form.
+- <input> — collects information.
+- <label> — describes an input.
+- <textarea> — collects longer text.
+- <button> — submits the form.
+
+
+--------2. Controlled Components-----------------
+A controlled component is an input whose value is controlled by React state.
+
+for example :
+import { useState } from "react";
+
+function UserInfos() {
+
+    const [name, setName] = useState("");
+
+    return (
+        <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+        />
+    );
+}
+
+
+e	Represents the event object.
+e.target	Refers to the input element.
+e.target.value	Gets the current input value.
+setName(...)	Updates React state.
+
+3. Multiple Input Fields
+Imagine that we need three pieces of information:
+- Customer name.
+- Phone number.
+- Delivery address.
+
+const [name, setName] = useState("");
+const [phone, setPhone] = useState("");
+const [address, setAddress] = useState("");
+
+<input
+    value={name}
+    onChange={(e) => setName(e.target.value)}
+/>
+
+<input
+    value={phone}
+    onChange={(e) => setPhone(e.target.value)}
+/>
+
+<input
+    value={address}
+    onChange={(e) => setAddress(e.target.value)}
+/>
 
