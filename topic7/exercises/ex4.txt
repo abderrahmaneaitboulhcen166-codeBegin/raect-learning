@@ -1,0 +1,30 @@
+// ex 4 : theory :
+1 - when we send a request to external service like featching data from an API it return a promise that decribbe the status of the response it conatin 3 types
+2 - 
+pending 
+resolved
+rejected
+3 - fetch return apromise 
+4 - its to give the process the next instruction 
+like when we  fetch data from an api then response.json ...
+
+5 - .catch allow us to catch errors during the process like fetching data and then display the error msg
+
+
+6 - async is a keywoed that inform that the fy=unction is asynchroun and await tell that the response is not immediatly and it taks time to be executed like fetch or .json 
+
+7 -response.json() allows us to parse the response's JSON body into a JavaScript object
+
+8 - fetch() does not automatically throw an error on a 404 because it only rejects on network failures—not on valid HTTP responses from a server
+
+9 - state loading : imagain when we wait for a response frim fetching api the user will see a white page and think that something us broken so we use loading to  inform the user that we are waiting foe example for loadProducts
+
+
+try contain the main instruction like fetching data abnd put them on a state and catch allow us to catch errors 
+and finaly conatin instrcutions executed whenver happen 
+
+11 - becuase its inteactive with external services 
+
+12 -  to do a boucle to parcours all products and show them 
+
+
