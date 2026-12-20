@@ -1,0 +1,11 @@
+Global Topic 8 — Routing
+- What is routing?
+- SPA navigation.
+- React Router.
+- BrowserRouter.
+- Routes and Route.
+- Link and NavLink.
+- useNavigate().
+- URL parameters.
+- Dynamic routes.
+- Not-found pages.
