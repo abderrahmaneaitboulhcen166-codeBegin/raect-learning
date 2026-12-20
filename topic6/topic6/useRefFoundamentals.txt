@@ -1,0 +1,38 @@
+useRef foundamentals 
+
+1 - what is useRef
+useRef() allows you to keep a value between renders
+without causing rerender when that value chnages
+
+common uses :
+1 - accessing DOM elements
+2 - storing mutale values that do not need to trriger rerender
+
+example 1 : accessing an Input :
+imagain the customer clicks a button and you want to automaticaly focus the name input 
+
+import { useRef } from 'react'
+function CustomerForm(){
+    const nameRef = useRef(null)
+
+    function focusInput (){
+            nameRef.current.focus();
+    }
+        
+
+    return(
+        <>
+            <input 
+                ref={nameRef}
+                type = "text"
+                placeholder = "enter your name"
+            />
+
+            <button
+                onClick={nameRef}
+            >
+                focus Input
+            </button>
+        </>   
+         )
+}
