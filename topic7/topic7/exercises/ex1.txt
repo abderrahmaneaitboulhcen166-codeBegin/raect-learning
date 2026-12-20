@@ -1,0 +1,24 @@
+// exercise 1 :
+1 - the main difference between client and server is that the client sends requests and the server recives them then send rsponse 
+
+2 - in our project react is client , laravel the backend and mysql is the dtabase
+
+3 -React cannot communicate directly with a database because it runs on the client side (in the browser), which is public and insecure. Instead, React uses APIs (via fetch or axios) to send requests to a backend server, which securely handles the database queries and sends the data back to React
+
+4 - http is hypertext transfer protocl we can  via http send requests such as get or post  to the server and recive responses
+
+5 - all of them are http methods :
+get allow us to get informations from the server like product name , price and descreption
+post allow us to create somthing like a new order ,  new products ...
+put allow us to modife the entire data like a product informations
+patch allow us to update a data but only in specific fields not the entire
+
+delete allow us to send request to delate some specific data
+
+6 - API is application programming interface the main role of APIs is to communicate betwen the client and the server
+
+7 - json is javascript object notattion : its an object that collect the data of the response and requests 
+
+8 - json proporties must be between double quots like {"name" : "abderrahmane"} while js object does not respect this rule 
+
+9 - 404 status code mean that the endpoint of the request is not found
