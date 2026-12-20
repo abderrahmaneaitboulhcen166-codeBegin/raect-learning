@@ -1,122 +1,174 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+    import { useState } from "react";
+    import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+    // part A :
+    const products = [
+    { id: 1, name: "code ice", price: 130 },
+    { id: 2, name: "Code red", price: 150 },
+    { id: 3, name: "code blue ", price: 180 },
+    ];
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    function App() {
+    const [quantity, setQuantity] = useState({
+        1: 0,
+        2: 0,
+        3: 0,
+    });
 
-      <div className="ticks"></div>
+    const [name, setName] = useState("");
+    const [phone, setPhone] = useState("");
+    const [address, setAddress] = useState("");
+    const [submittedOrder, setSubmittedOrder] = useState(null);
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
+    const total = products.reduce(
+        (sum, product) => sum + product.price * quantity[product.id],
+        0
+    );
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        if (total === 0) {
+        alert("Please select at least one product before submitting.");
+        return;
+        }
+
+        const orderedItems = products
+        .filter((product) => quantity[product.id] > 0)
+        .map((product) => ({
+            name: product.name,
+            qty: quantity[product.id],
+            subtotal: product.price * quantity[product.id],
+        }));
+
+        setSubmittedOrder({
+        name,
+        phone,
+        address,
+        items: orderedItems,
+        total,
+        });
+    }
+
+    return (
+        <div className="app-container">
+        {/* Brand Header */}
+        <header className="brand-header">
+            <h1>ELVO</h1>
+            <span>PARFUM</span>
+        </header>
+
+        {/* Part A: Products */}
+        <div className="products-grid">
+            {products.map((product) => (
+            <div className="product-card" key={product.id}>
+                <h2>{product.name}</h2>
+                <p className="price">{product.price} MAD</p>
+
+                <div className="quantity-controls">
+                <button
+                    type="button"
+                    className="qty-btn"
+                    onClick={() =>
+                    setQuantity({
+                        ...quantity,
+                        [product.id]: Math.max(0, quantity[product.id] - 1),
+                    })
+                    }
                 >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
+                    -
+                </button>
+
+                <span className="qty-value">{quantity[product.id]}</span>
+
+                <button
+                    type="button"
+                    className="qty-btn"
+                    onClick={() =>
+                    setQuantity({
+                        ...quantity,
+                        [product.id]: quantity[product.id] + 1,
+                    })
+                    }
                 >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+                    +
+                </button>
+                </div>
+            </div>
+            ))}
         </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
+        {/* Part B: Client Information */}
+        <form className="order-form" onSubmit={handleSubmit}>
+            <h2 className="total-display">Total: {total} MAD</h2>
 
-export default App
+            <label>
+            Enter your name:
+            <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+            />
+            </label>
+
+            <label>
+            Enter your phone number:
+            <input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+            />
+            </label>
+
+            <label>
+            Enter your address:
+            <input
+                type="text"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                required
+            />
+            </label>
+
+            <button type="submit" className="submit-btn">
+            Submit Order
+            </button>
+        </form>
+
+        {/* Order Summary Receipt */}
+        {submittedOrder && (
+            <div className="order-summary">
+            <h3>Order Summary</h3>
+            <p>
+                <strong>Name:</strong> {submittedOrder.name}
+            </p>
+            <p>
+                <strong>Phone:</strong> {submittedOrder.phone}
+            </p>
+            <p>
+                <strong>Address:</strong> {submittedOrder.address}
+            </p>
+
+            <h4>Items Ordered:</h4>
+            <ul>
+                {submittedOrder.items.map((item) => (
+                <li key={item.name}>
+                    <span>
+                    {item.name} × {item.qty}
+                    </span>
+                    <span>{item.subtotal} MAD</span>
+                </li>
+                ))}
+            </ul>
+
+            <p className="summary-total">
+                <strong>Total: {submittedOrder.total} MAD</strong>
+            </p>
+            </div>
+        )}
+        </div>
+    );
+    }
+
+    export default App;

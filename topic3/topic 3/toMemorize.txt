@@ -1,0 +1,9 @@
+// Update a number
+setCount(prev => prev + 1);
+
+// Add to an array
+setProducts([...products, "Musk"]);
+
+// Remove from an array
+setProducts(products.filter(p => p !== "Oud"));
+

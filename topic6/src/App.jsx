@@ -1,45 +1,28 @@
-// import { useState, useEffect} from 'react'
-// function App(){
-//     const [count, setCount] = useState(0)
-//     useEffect(
-//         ()=>{
-//             console.log('component rendered');
-//         }, [price]
-//     )
-
-//     return(
-//         <>
-//             <h1>{count}</h1>
-
-//             <button
-//                 onClick={()=>setCount(count + 1)}
-//             >
-//                 Increase
-//             </button>
-//         </>
-//     )
-// }
-
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import ProductTracker from "../topic6/exercises/ex2";
+import ProductDetails from "../topic6/exercises/ex3";
 function App(){
-    const [price, setPrice] = useState(130);
-    useEffect(
-        ()=>{
-            console.log("price changed", price)
-        }, [price]
-    )
+    const [showProduct, setShowProduct] = useState(true);
     return(
         <>
-            <h1>{price} DH</h1>
             <button
             onClick={
-                ()=>setPrice(price + 10)
+                ()=>{
+                    setShowProduct(prev => !prev)
+                }
             }
             >
-                Increase Price
-            </button>
-        </>
 
+            </button>
+            <ProductTracker />
+            <div>
+                <button onClick={() => setShowProduct(prev => !prev)}>
+                    {showProduct ? "Hide" : "Show"}
+                </button>
+
+                {showProduct && <ProductDetails />}
+            </div>
+        </>
     )
 }
 

@@ -1,0 +1,11 @@
+Global Topic 7 — API and Asynchronous Data
+- Client-server architecture.
+- HTTP requests.
+- REST API fundamentals.
+- JSON.
+- fetch().
+- async / await.
+- Promises.
+- Loading states.
+- Error handling.
+- Displaying API data.

@@ -20,8 +20,8 @@ function App() {
             {/* Display products */}
             {
                 products.map(
-                     (product, index )=> (
-                        <h1>
+                        (product, index )=> (
+                        <h1 key={product}>
                             {index + 1}. {product}
                         </h1>
                     )
@@ -30,7 +30,7 @@ function App() {
 
             {/* Add product button */}
             <button
-            onClick={() => setProducts(...products, "muusk")}
+            onClick={() => setProducts([...products, "muusk"])}
             >
                 Add musk
             </button>
@@ -49,7 +49,7 @@ function App() {
 
             {/* Increment count button */}
             <button
-            onClick={()=>setCount(count + 3)}
+            onClick={()=>setCount(prevCount => prevCount + 3)}
             >
                 increment count by 3
             </button>

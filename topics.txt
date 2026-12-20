@@ -1,0 +1,130 @@
+Global Topic 1 — React fundamentals
+- What is React?
+- Library vs framework.
+- SPA (Single Page Application).
+- React project structure.
+- Vite and npm.
+- JSX syntax.
+- Expressions inside JSX.
+- Components and component naming.
+- Component composition.
+- Fragments.
+
+
+Global Topic 2 — Components and Props
+- Functional components.
+- Reusable components.
+- Props and passing data.
+- Destructuring props.
+- Default values.
+- Children props.
+- Parent-child communication.
+- One-way data flow.
+- Component organization.
+
+
+Global Topic 3 — State and Events
+- What is state?
+- useState().
+- State initialization.
+- Updating state.
+- State vs normal variables.
+- Event handling.
+- onClick, onChange, onSubmit.
+- State updates and re-rendering.
+- Previous state updates.
+- Immutable state updates.
+
+
+Global Topic 4 — Rendering and Lists
+- Conditional rendering.
+- if / else.
+- Ternary operator.
+- Logical AND (&&).
+- Rendering arrays.
+- map().
+- filter().
+- find().
+- Unique keys.
+- Dynamic UI.
+
+
+Global Topic 5 — Forms and User Input
+- HTML forms in React.
+- Controlled components.
+- Controlled inputs.
+- Form submission.
+- Form validation.
+- Multiple input fields.
+- Handling form data.
+- Resetting forms.
+- Error messages.
+
+
+
+Global Topic 6 — React Hooks and Lifecycle
+- What are Hooks?
+- Rules of Hooks.
+- useEffect().
+- Effect dependencies.
+- Cleanup functions.
+- Component lifecycle concepts.
+- Common useEffect mistakes.
+- useRef() fundamentals.
+
+
+Global Topic 7 — API and Asynchronous Data
+- Client-server architecture.
+- HTTP requests.
+- REST API fundamentals.
+- JSON.
+- fetch().
+- async / await.
+- Promises.
+- Loading states.
+- Error handling.
+- Displaying API data.
+
+
+
+Global Topic 8 — Routing
+- What is routing?
+- SPA navigation.
+- React Router.
+- BrowserRouter.
+- Routes and Route.
+- Link and NavLink.
+- useNavigate().
+- URL parameters.
+- Dynamic routes.
+- Not-found pages.
+
+
+Global Topic 9 — Advanced State Management
+- Lifting state up.
+- Prop drilling.
+- Context API.
+- createContext().
+- useContext().
+- Provider.
+- useReducer() fundamentals.
+- Custom Hooks.
+
+
+Global Topic 10 — Professional React Development
+- Project architecture.
+- Reusable UI components.
+- Separation of concerns.
+- Debugging.
+- React Developer Tools.
+- Performance fundamentals.
+- Accessibility.
+- Environment variables.
+- Production build.
+- Deployment fundamentals.
+
+
+
+
+
+

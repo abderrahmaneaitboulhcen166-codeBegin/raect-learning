@@ -1,3 +1,22 @@
+
+explain :
+Global Topic 1 — React fundamentals
+- What is React?
+- Library vs framework.
+- SPA (Single Page Application).
+- React project structure.
+- Vite and npm.
+- JSX syntax.
+- Expressions inside JSX.
+- Components and component naming.
+- Component composition.
+- Fragments.
+
+
+
+
+
+
 React is a JavaScript library used to build user interfaces (UI).
 
 A user interface is everything the user sees and interacts with on a website .

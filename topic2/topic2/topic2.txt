@@ -1,3 +1,16 @@
+Global Topic 2 — Components and Props
+- Functional components.
+- Reusable components.
+- Props and passing data.
+- Destructuring props.
+- Default values.
+- Children props.
+- Parent-child communication.
+- One-way data flow.
+- Component organization.
+
+
+
 1. Functional components
 A functional component is a JavaScript function that returns React elements (usually written using JSX).
 
