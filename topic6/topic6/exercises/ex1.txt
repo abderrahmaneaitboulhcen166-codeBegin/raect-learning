@@ -1,0 +1,33 @@
+exercise 1 : topic 6
+1 -  Hooks are special react functions that allow functional componenetto use React features
+
+2 -  only call a hook at the top level
+call the hook only inside react function 
+
+3 - use effect allow us syncronize with exeternal services
+like fetching data from an API
+
+4 - use<effect(
+    ()=>{}
+)
+withoout depnedency array is every time the page render the effect called
+
+while 
+useFeffect(
+    ()=>{
+
+    },[]
+)
+with an empty dependency array called only one time when the page render inn the first time 
+
+5 - dependency array is an array that tell us if the useEffect fonctionality linked with another data or not 
+
+6 - A cleanup function is a function returned from useEffect that tears down side effects (like timers, listeners, or sockets) before a component unmounts or before the effect re-runs.
+
+
+7 - mounting updating and unmounting are a component lifecycle
+first mounting when render component first time 
+updating when we rerender the compoenent because of state or props
+and unmounting when we the component removed from the dom
+
+8 - in useState we access directly to the current state while in useref we have to use .current
