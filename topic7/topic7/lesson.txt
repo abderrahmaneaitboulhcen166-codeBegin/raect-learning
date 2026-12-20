@@ -1,0 +1,122 @@
+Part	Concept
+1	Client-server architecture
+2	HTTP requests
+3	REST API fundamentals
+4	JSON
+5	fetch()
+6	Promises
+7	async / await
+8	Loading states
+9	Error handling
+10	Displaying API data
+
+
+Part 1 : client server Architecture 
+
+first : the problem 
+Imagine you have an ecommerce website
+You have 100 perfumes stored in a database
+wwhen a customer visit your website hwo those react get those products
+
+react does not know automaticaly what is insitde the database
+
+
+but react run in the browser (frontend) , yoiur db is normaly accessed through your backend seerver 
+
+we need communication between them
+
+that is where client server architecture comes on
+
+
+2 - what is a client
+A client is an application or device that requiest information or services from a server 
+
+in our project react is the client
+
+3 - what is a server :
+a server is a system that recives requests , processes them and sends respones 
+
+
+part 2 : http request :
+ what is http 
+ hyperText transfer protocol 
+ it is a protocol that allows clients and servers to communicate over a network.
+
+For example, when React wants to retrieve products from Laravel, it sends an HTTP request.
+
+
+http methods :
+GET retrive Data -example : call a product from the server 
+POST : create data -example : create a new customer order
+PUT/PATCH : Update data -example : update product's price 
+
+Delete : Delete data -example : delete a product from the catalog
+
+
+Part 3 : REST API foundamentals :
+
+1 - what is an API :
+Application programming interface 
+An API is a way for different software applications to communicate through defined rules and interfaces
+
+for example in Laravel 
+- React requests product information.
+- Laravel receives the request.
+- Laravel retrieves the information from MySQL.
+- Laravel sends the result back to React.
+
+Representational State transfer
+REST is arrchitectural style used to design APIs 
+
+
+A RESTful API commonly organizes data around resources.
+
+Examples:
+- /api/products
+- /api/orders
+- /api/customers
+HTTP methods determine what action we want to perform on those resources.
+
+
+remember API is the generale interface for communication , REST is one approach to designing that interface
+
+Part 4 : JSON 
+Javascript object Notation
+example : 
+
+{
+    "id":1,
+    "name": "code ice",
+    "price": 100,
+    "inSttock" : true
+}
+
+JSON data types
+string 
+Number 
+boolean 
+Arrray
+object
+Null
+
+JSON vs Javascript objects
+
+Javascript :
+const product = {
+    name : "hevir",
+    price : 100
+};
+
+JSON : 
+{
+    "name" : "hevir",
+    "price" : 100
+}
+
+json requires double quots around property and strings
+
+
+Part 5 : first practical API request 
+
+1 - fetch() : fetch("https://example.com/api/products");
+this sends a request to specified URL and return a promise 
