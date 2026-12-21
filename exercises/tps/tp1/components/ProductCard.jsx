@@ -1,5 +1,3 @@
-import { Profiler } from "react";
-
 function ProductCard(){
     const products = [
         { id: 1, name: "Hevir", price: 120 },
