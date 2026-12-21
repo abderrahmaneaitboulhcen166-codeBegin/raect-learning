@@ -1,0 +1,30 @@
+Lesson 1 : what is routing :
+the probleme : multiple pages :
+imagain you are building an ecommerce wwebsite and u need these pages
+
+Home
+Products 
+Product Details
+cart 
+Contact 
+about
+
+URL: /
+Home page
+Displays Home.jsx
+
+URL: /products
+Products page
+Displays Products.jsx
+
+URL: /cart
+Cart page
+Displays Cart.jsx
+
+URL: /contact
+Contact page
+Displays Contact.jsx
+
+the url changes and react displays the component asociated with that url 
+
+---------waht is Rea
