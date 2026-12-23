@@ -1,30 +1,201 @@
-Lesson 1 : what is routing :
-the probleme : multiple pages :
-imagain you are building an ecommerce wwebsite and u need these pages
+-React routing :
 
-Home
-Products 
-Product Details
-cart 
-Contact 
-about
-
-URL: /
+1 - what is routing : 
+imagaine that u are building an ecomm website :
+the website has several pages :
 Home page
-Displays Home.jsx
-
-URL: /products
-Products page
-Displays Products.jsx
-
-URL: /cart
-Cart page
-Displays Cart.jsx
-
-URL: /contact
+Products page 
+About page 
 Contact page
-Displays Contact.jsx
+Login page 
 
-the url changes and react displays the component asociated with that url 
 
----------waht is Rea
+each page its own URL 
+for example : 
+www.myshop.com/
+www.myshop.com/products
+www.myshop.com/about
+www.myshop.com/contact
+
+
+ROuting is mechanisme that allows users to navigate between diferrent pages of an app using URLs
+
+with routing 
+/        --> Home
+/about   --> About 
+/Conatct   --> Contact 
+
+
+
+what is SAP + react rounting
+
+
+Part 6: --Link 
+hwo to navigate between pages :
+example components/Navba.jsx
+import { link } from "react-router-dom"
+function Navbar(){
+    <>
+        <Link to="/">Home</link>
+    </>
+}
+
+
+part 7 : NavLink
+what is NavLink 
+
+NavLink is similar to Link
+but it has on additional feature : it knows whether is destination in currently active 
+
+This is useFull for navigation bar
+
+
+part 8 : useNavigate()
+
+what is useNavigate()
+sometimes we want to navigate programmatically using JavaScript.
+
+Imagine a login page.
+
+When the user successfully logs in, you want to redirect them to the dashboard.
+
+We can use useNavigate()
+
+example
+import { useNavigate } from "react-router-dom"
+function Login(){
+    const navigate = useNavigate();
+    function handleLogin(){
+        navigate("./dashboard")
+    }
+
+    return(
+        <>
+            <h1>Login page </h1>
+
+            <button onClick={handleLogin}>
+                Login
+            </button>
+        </>
+    )
+}
+
+export default Login;
+
+When should you use useNavigate()?
+- After successful login.
+- After submitting a form.
+- After creating a new resource.
+- When redirecting a user based on an action.
+
+
+Part 9 : URL parameters :
+Imagine you are building an e-commerce website with 100 products.
+every product has a unique ID
+for example 
+/products/1
+/products/2
+/products/3
+/products/100
+
+we can not create 100 diff routes
+
+we have to create one dynamic route 
+
+step 1 : create a dynamic route
+<Route 
+    path="/products/:id"
+    <element={<ProductDetails />}
+/>
+
+what does the :id mean 
+
+It can represent diff values depending on the url
+
+step 2 : read the parameter with useParams()
+
+we use useParams
+import { useParams } from 'react'
+function ProductDetails(){
+    const { id } = useParams();
+
+
+    return(
+        <>
+            <h1>Product details : </h1>
+            <p>Product id : {id} </p>
+        </>
+    )
+
+}
+
+export default ProductDetails;
+
+
+
+why is it importnat :
+beacause real projects we often retrieve data from APIs using an id
+
+
+we can also use multiple params :
+
+
+import { useParams } from "react-router-dom";
+
+function PostDetails() {
+
+  const { userId, postId } = useParams();
+
+  return (
+    <div>
+      <h1>User ID: {userId}</h1>
+
+      <h2>Post ID: {postId}</h2>
+    </div>
+  );
+}
+
+
+part 10 : not found page 
+
+
+function NotFound() {
+  return (
+    <div>
+      <h1>404</h1>
+
+      <p>Page not found!</p>
+    </div>
+  );
+}
+
+export default NotFound;
+
+<Routes>
+  <Route path="/" element={<Home />} />
+
+  <Route path="/about" element={<About />} />
+
+  <Route path="*" element={<NotFound />} />
+</Routes>
+
+
+projects structutre :
+src/
+│
+├── components/
+│   └── Navbar.jsx
+│
+├── pages/
+│   ├── Home.jsx
+│   ├── About.jsx
+│   ├── Products.jsx
+│   ├── ProductDetails.jsx
+│   ├── Login.jsx
+│   └── NotFound.jsx
+│
+├── App.jsx
+│
+└── main.jsx
+
+

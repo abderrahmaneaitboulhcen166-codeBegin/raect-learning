@@ -9,3 +9,31 @@ Global Topic 8 — Routing
 - URL parameters.
 - Dynamic routes.
 - Not-found pages.
+
+
+command to instal react router 
+
+npm install react-router-dom
+
+
+after Install react router we import 
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  NavLink,
+  useNavigate,
+} from "react-router-dom";
+
+
+BrowserRouter allow route your react app
+we can think about it as main routing conatiner
+
+
+part 5 :
+Route and Routes 
+
+these two components among the most importatnt Reatc router concepts
+
